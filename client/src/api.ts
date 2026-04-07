@@ -1,6 +1,6 @@
 import type { BookingFormData, BookingResponse, SiteContent } from './types'
 
-const API_BASE = '/api'
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api'
 
 async function readJson<T>(input: RequestInfo, init?: RequestInit): Promise<T> {
   const response = await fetch(input, init)
